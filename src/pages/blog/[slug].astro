@@ -1,0 +1,319 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import '../../styles/prose.css';
+import Base from '../../layouts/Base.astro';
+import { descriptionRepeatsOpening, formatDate, getPosts, isoDate, readingMinutes, type Post } from '../../lib/posts';
+import { SECTIONS } from '../../site';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    // getPosts() is newest first, so the next-older post is i + 1.
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth <= 3);
+const minutes = readingMinutes(post);
+const showLede = Boolean(post.data.description) && !descriptionRepeatsOpening(post);
+const { title, description, date, updated, section, lang, draft } = post.data;
+---
+
+<Base title={title} description={description} lang={lang} type="article">
+  <article class="post">
+    <header class="wrap post-head">
+      <div class="head-main">
+        {draft && <p class="draft-note mono">Draft · only visible in development</p>}
+        <h1 lang={lang}>{title}</h1>
+        {showLede && <p class="lede" lang={lang}>{description}</p>}
+        <dl class="facts">
+          <div>
+            <dt class="label">Topic</dt>
+            <dd><a href={`/topics/${section}/`}>{SECTIONS[section].label}</a></dd>
+          </div>
+          <div>
+            <dt class="label">Published</dt>
+            <dd><time datetime={isoDate(date)}>{formatDate(date)}</time></dd>
+          </div>
+          {
+            updated && (
+              <div>
+                <dt class="label">Updated</dt>
+                <dd>
+                  <time datetime={isoDate(updated)}>{formatDate(updated)}</time>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap post-body">
+      <aside class="side" aria-label="Article tools">
+        <div class="side-in">
+          {
+            toc.length > 1 && (
+              <nav class="toc" aria-label="Contents">
+                <h2 class="label">Contents</h2>
+                <ol>
+                  {toc.map((h) => (
+                    <li class={`d${h.depth}`}>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )
+          }
+          <div class="progress" aria-hidden="true">
+            <div class="bar"><span></span></div>
+            <span class="pct mono">00%</span>
+          </div>
+          <p class="label">{minutes} min read</p>
+        </div>
+      </aside>
+
+      <div class="prose" lang={lang}>
+        <Content />
+      </div>
+    </div>
+
+    <nav class="wrap pager" aria-label="More posts">
+      <div class="pager-in">
+        {
+          older ? (
+            <a href={`/blog/${older.id}/`} class="older">
+              <span class="label">← Older</span>
+              <span class="t" lang={older.data.lang}>{older.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          newer && (
+            <a href={`/blog/${newer.id}/`} class="newer">
+              <span class="label">Newer →</span>
+              <span class="t" lang={newer.data.lang}>{newer.data.title}</span>
+            </a>
+          )
+        }
+      </div>
+    </nav>
+  </article>
+</Base>
+
+<script>
+  // Reading progress in the sidebar.
+  const article = document.querySelector<HTMLElement>('.prose');
+  const bar = document.querySelector<HTMLElement>('.progress .bar span');
+  const pct = document.querySelector<HTMLElement>('.progress .pct');
+  if (article && bar && pct) {
+    const update = () => {
+      const rect = article.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const done = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 1;
+      bar.style.transform = `scaleX(${done})`;
+      pct.textContent = `${String(Math.round(done * 100)).padStart(2, '0')}%`;
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+  }
+</script>
+
+<style>
+  .post-head {
+    display: grid;
+    grid-template-columns: var(--sidebar) 1fr;
+    gap: 2rem;
+    padding-top: 3.5rem;
+    padding-bottom: 3rem;
+  }
+  .head-main {
+    grid-column: 2;
+    max-width: 44rem;
+  }
+  .draft-note {
+    margin: 0 0 1rem;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0 0 2rem;
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.005em;
+  }
+  .lede {
+    margin: -1rem 0 2rem;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 4rem;
+    margin: 0;
+  }
+  .facts dt {
+    margin-bottom: 0.25rem;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .facts dd::before {
+    content: '└ ';
+    font-family: var(--mono);
+    color: var(--ink-3);
+    font-size: 0.8rem;
+  }
+  .facts a {
+    text-decoration: none;
+  }
+  .facts a:hover {
+    text-decoration: underline;
+  }
+
+  .post-body {
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    gap: 2rem;
+    padding-top: 3rem;
+    position: relative;
+  }
+  .post-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    border-top: 1px solid var(--line-soft);
+  }
+  .side-in {
+    position: sticky;
+    top: calc(var(--nav-h) + 1rem);
+    padding-right: 2.5rem;
+  }
+  .toc h2 {
+    margin: 0 0 0.75rem;
+    font-weight: 400;
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+  .toc li {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    padding: 0.2rem 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toc li::before {
+    content: '└ ';
+    color: var(--ink-3);
+  }
+  .toc li.d3 {
+    padding-left: 1.1rem;
+  }
+  .toc a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--ink);
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+  .bar {
+    flex: 1;
+    height: 0.6rem;
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 3px 3px;
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .pct {
+    color: var(--ink-2);
+    min-width: 3ch;
+  }
+  .side .label {
+    margin: 0;
+  }
+
+  .pager {
+    margin-top: 5rem;
+  }
+  .pager-in {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-left: calc(var(--sidebar) + 2rem);
+    border-top: 1px solid var(--line-soft);
+    padding-top: 1.5rem;
+  }
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-decoration: none;
+  }
+  .pager .newer {
+    text-align: right;
+  }
+  .pager .t {
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+  .pager a:hover .t {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  @media (max-width: 1000px) {
+    .post-head,
+    .post-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .head-main {
+      grid-column: 1;
+    }
+    .post-head {
+      padding-top: 1.5rem;
+    }
+    .side {
+      display: none;
+    }
+    .pager-in {
+      margin-left: 0;
+    }
+  }
+</style>
