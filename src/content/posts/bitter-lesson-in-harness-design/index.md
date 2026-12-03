@@ -1,6 +1,6 @@
 ---
-title: "Governing what, not prescribing how: the bitter lesson in harness design"
-description: "Some parts of an agent harness seem to age with every model release, and some seem not to. This essay proposes a way to tell them apart: a state machine of authority levels, guarded by deterministic hooks."
+title: "The bitter lesson manifests in agent harness design"
+description: "Does the harness get better as the model gets better?"
 date: 2026-12-03
 tags: ["ai", "llm", "agents"]
 draft: true
@@ -48,7 +48,7 @@ The people who build the models report the same pattern. In July 2026, Anthropic
 
 This raises the question the rest of this essay tries to think through: *does a harness get better when the model gets better?* Some of what is built around a model seems to. Some of it seems to get in the way. It would be useful to be able to tell the two apart before an upgrade rather than after one. What follows is one proposition for where that line might fall.
 
-## An old lesson
+## The bitter lesson
 
 In 2019, Rich Sutton published a short essay called *The Bitter Lesson* [[1]](#ref-1). Its central claim is that "general methods that leverage computation are ultimately the most effective, and by a large margin."
 
