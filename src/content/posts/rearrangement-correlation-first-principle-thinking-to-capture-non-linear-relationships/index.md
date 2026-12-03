@@ -2,7 +2,6 @@
 title: "Rearrangement Correlation: First Principle Thinking to capture Non-linear Relationships?"
 description: "Couple of weeks ago, I was hunting for a non-linear association measure for a use case I was working on. That’s when I came across this paper that introduces \"Rearrangement…"
 date: 2025-01-05
-section: math-and-tech
 tags: ["artificial intelligence", "data science", "machine learning", "mathematics", "statistics"]
 ---
 Couple of weeks ago, I was hunting for a non-linear association measure for a use case I was working on. That’s when I came across this paper that introduces "Rearrangement Correlation." It provides a fresh take on the tried-and-tested Pearson's r. I couldn't use the result for my specific problem. Nonetheless, the paper is a pretty cool demonstration of how first-principles thinking can unearth patterns that are hidden in plain sight.  

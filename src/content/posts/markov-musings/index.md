@@ -2,7 +2,6 @@
 title: "Markov Musings"
 description: "Olle Häggström cooked with this one. But I would like to distill it a little more. \"Problem solving is often a matter of ensuring Markov's \"memoryless\" property in between the…"
 date: 2025-12-08
-section: math-and-tech
 tags: []
 ---
 > "Problem Solving is Often a Matter of Cooking Up an Appropriate Markov Chain".

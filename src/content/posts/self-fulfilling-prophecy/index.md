@@ -2,7 +2,6 @@
 title: "Self Fulfilling Prophecy"
 description: "In timeseries forecasting, the phenomenon that is most difficult to identify, yet the most dangerous to handle is \"self fulfilling prophecy\". Let me give you an example. Let's say…"
 date: 2022-10-18
-section: math-and-tech
 tags: ["forecasting", "timeseries"]
 ---
 In timeseries forecasting, the phenomenon that is most difficult to identify, yet the most dangerous to handle is "self fulfilling prophecy". Let me give you an example. Let's say you own a coffee shop. I give you a forecast that underestimates the demand for a given day. You take that forecast and schedule your baristas accordingly. Let's say, the demand was actually high that day. There was a long queue and the customers grew impatient and left. But the baristas were at full capacity so there were unrealized and unrecorded sells. 

@@ -3,7 +3,6 @@ title: "Finally a good start for the foundational models for timeseries?"
 description: "Plot twist: It is Chronos by AWS Supply Chain Optimization Technology (SCOT)."
 date: 2024-04-27
 updated: 2024-04-30
-section: math-and-tech
 tags: ["ai", "artificial intelligence", "data science", "forecasting", "large language model", "machine learning", "python", "timeseries"]
 ---
 Plot twist: It is [Chronos by AWS Supply Chain Optimization Technology (SCOT)](https://arxiv.org/abs/2403.07815).

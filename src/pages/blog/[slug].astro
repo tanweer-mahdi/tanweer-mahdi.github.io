@@ -5,7 +5,7 @@ import 'katex/dist/katex.min.css';
 import '../../styles/prose.css';
 import Base from '../../layouts/Base.astro';
 import { descriptionRepeatsOpening, formatDate, getPosts, isoDate, readingMinutes, type Post } from '../../lib/posts';
-import { SECTIONS } from '../../site';
+import { LANGUAGES } from '../../site';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -26,7 +26,7 @@ const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth <= 3);
 const minutes = readingMinutes(post);
 const showLede = Boolean(post.data.description) && !descriptionRepeatsOpening(post);
-const { title, description, date, updated, section, lang, draft } = post.data;
+const { title, description, date, updated, lang, draft } = post.data;
 ---
 
 <Base title={title} description={description} lang={lang} type="article">
@@ -38,8 +38,8 @@ const { title, description, date, updated, section, lang, draft } = post.data;
         {showLede && <p class="lede" lang={lang}>{description}</p>}
         <dl class="facts">
           <div>
-            <dt class="label">Topic</dt>
-            <dd><a href={`/topics/${section}/`}>{SECTIONS[section].label}</a></dd>
+            <dt class="label">Language</dt>
+            <dd><a href={`/${LANGUAGES[lang].slug}/`}>{LANGUAGES[lang].label}</a></dd>
           </div>
           <div>
             <dt class="label">Published</dt>

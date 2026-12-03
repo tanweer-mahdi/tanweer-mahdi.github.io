@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import PostIndex from '../components/PostIndex.astro';
+import { getPosts } from '../lib/posts';
+import { LANGUAGES, type Language } from '../site';
+
+// One listing per language: /english/ and /bangla/.
+export const getStaticPaths = (() =>
+  (Object.keys(LANGUAGES) as Language[]).map((lang) => ({
+    params: { language: LANGUAGES[lang].slug },
+    props: { lang },
+  }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.props;
+const posts = (await getPosts()).filter((post) => post.data.lang === lang);
+---
+
+<Base title={LANGUAGES[lang].label}>
+  <PostIndex posts={posts} active={lang} />
+</Base>

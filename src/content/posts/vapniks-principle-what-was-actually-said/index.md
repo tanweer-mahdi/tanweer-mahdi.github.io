@@ -3,7 +3,6 @@ title: "Vapnik's Principle: What was actually said?"
 description: "If you google Vapnik's Principle, this is the first search result:"
 date: 2024-06-18
 updated: 2025-09-10
-section: math-and-tech
 tags: ["artificial intelligence", "machine learning", "self-help", "statistical-learning"]
 ---
 If you google Vapnik's Principle, this is the first search result:

@@ -2,7 +2,6 @@
 title: "Do we need multi-agent framework for LLMs?"
 description: "This article won't give you the answer by the way, because the author, although opinionted, is not indoctrinated enough given the pace of development. It, however, will try to…"
 date: 2025-03-28
-section: math-and-tech
 tags: []
 draft: true
 ---

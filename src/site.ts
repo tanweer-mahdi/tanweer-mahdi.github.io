@@ -1,4 +1,4 @@
-// Site-wide settings: name, navigation, sections and social links.
+// Site-wide settings: name, navigation, languages and social links.
 
 export const SITE = {
   name: 'Shah Mahdi Hasan',
@@ -13,13 +13,14 @@ export const NAV = [
   { label: 'RSS', href: '/rss.xml', key: 'R' },
 ] as const;
 
-// Every post belongs to exactly one section; the home page filters by section.
-export const SECTIONS = {
-  'math-and-tech': { label: 'Math & Tech' },
-  bangla: { label: 'বাংলা' },
+// Posts are grouped by the language they're written in (the `lang` front matter).
+// `slug` is the URL of that language's listing, e.g. /english/.
+export const LANGUAGES = {
+  en: { label: 'English', slug: 'english' },
+  bn: { label: 'বাংলা', slug: 'bangla' },
 } as const;
 
-export type Section = keyof typeof SECTIONS;
+export type Language = keyof typeof LANGUAGES;
 
 export const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/tanweer-mahdi' },

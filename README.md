@@ -33,9 +33,8 @@ Front matter:
 title: "My new post"
 description: "One or two sentences, shown on the home page and in the RSS feed."
 date: 2026-12-03
-section: math-and-tech     # or: bangla
 tags: ["statistics"]
-lang: bn                   # only for posts written in Bengali
+lang: bn                   # only for posts written in Bengali; lists it under বাংলা
 draft: true                # remove when ready to publish
 ---
 ```

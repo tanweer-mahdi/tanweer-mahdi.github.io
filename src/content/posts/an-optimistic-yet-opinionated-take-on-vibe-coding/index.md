@@ -2,7 +2,6 @@
 title: "An optimistic, yet opinionated take on Vibe Coding"
 description: "I've been exploring different dimensions of Vibe Coding over the past couple of months. It’s a nuanced topic, yet it often gets framed in extremes. The discussion surrounding it…"
 date: 2025-05-28
-section: math-and-tech
 tags: ["ai", "artificial intelligence", "chatgpt", "llm", "technology"]
 ---
 I've been exploring different dimensions of Vibe Coding over the past couple of months. It’s a nuanced topic, yet it often gets framed in extremes. The discussion surrounding it are hyperbolic to say the least. At one end of the spectrum, we hear about PMs spinning up full-stack products over a weekend and landing YC funding. At the other, veteran engineers—who arguably stand to benefit the most—dismiss it outright.

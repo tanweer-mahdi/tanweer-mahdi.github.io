@@ -1,17 +1,17 @@
 ---
-// The two-column home layout: intro on the left, filterable post list on the right.
-import { SECTIONS, SITE, type Section } from '../site';
+// The two-column home layout: intro on the left, post list filtered by language on the right.
+import { LANGUAGES, SITE, type Language } from '../site';
 import { formatDate, isoDate, readingMinutes, type Post } from '../lib/posts';
 
 interface Props {
   posts: Post[];
-  active?: Section;
+  active?: Language;
 }
 const { posts, active } = Astro.props;
 const [latest, ...rest] = posts;
 const filters = [
   { label: 'All', href: '/', on: !active },
-  ...Object.entries(SECTIONS).map(([key, { label }]) => ({ label, href: `/topics/${key}/`, on: active === key })),
+  ...Object.entries(LANGUAGES).map(([key, { label, slug }]) => ({ label, href: `/${slug}/`, on: active === key })),
 ];
 ---
 
@@ -23,7 +23,7 @@ const filters = [
   </header>
 
   <section class="list" aria-label="Posts">
-    <nav class="filters" aria-label="Topics">
+    <nav class="filters" aria-label="Languages">
       {
         filters.map(({ label, href, on }) => (
           <a href={href} class:list={{ on }} aria-current={on ? 'page' : undefined}>
@@ -38,7 +38,7 @@ const filters = [
         <article class="featured" lang={latest.data.lang}>
           <div class="chips">
             <span class="chip solid">Latest</span>
-            <span class="chip">{SECTIONS[latest.data.section].label}</span>
+            <span class="chip">{LANGUAGES[latest.data.lang].label}</span>
             {latest.data.draft && <span class="chip draft">Draft</span>}
           </div>
           <h2>

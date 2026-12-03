@@ -2,7 +2,6 @@
 title: "M Competitions: History, Significance and Academic Badassery"
 description: "The sixth iteration of the renowned M competitions, namely M6 competition, is coming to its end. Although I was very enthusiast to compete in this one, I could not. My schedule…"
 date: 2023-01-22
-section: math-and-tech
 tags: []
 draft: true
 ---

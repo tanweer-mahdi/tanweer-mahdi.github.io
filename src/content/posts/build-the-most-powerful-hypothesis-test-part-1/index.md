@@ -3,7 +3,6 @@ title: "Build the most powerful hypothesis test: Part 1"
 description: "I tried my best not to come up with such a click-bait-y title for this post. However, Mr. Neyman (1894-1981) and Mr. Pearson (1895-1980) didn't leave much room for that."
 date: 2020-07-24
 updated: 2020-08-23
-section: math-and-tech
 tags: ["a/b testing", "hypothesis testing"]
 ---
 I tried my best not to come up with such a click-bait-y title for this post. However, Mr. Neyman (1894-1981) and Mr. Pearson (1895-1980) didn't leave much room for that.

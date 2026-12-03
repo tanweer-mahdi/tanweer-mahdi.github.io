@@ -2,7 +2,6 @@
 title: "An Intuitive Primer to Cramér-Rao Bound : Part 1"
 description: "Firstly, pardon me for not using accented \"e\" while writing Cramer in the following text. Moreover, I will be using the acronym CRM (Cramer-Rao Bound) throughout the text."
 date: 2020-08-20
-section: math-and-tech
 tags: []
 draft: true
 ---

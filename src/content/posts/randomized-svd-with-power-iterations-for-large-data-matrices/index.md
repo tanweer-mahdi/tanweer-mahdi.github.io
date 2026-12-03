@@ -2,7 +2,6 @@
 title: "Randomized SVD with Power Iterations for Large Data Matrices"
 description: "What is Randomized SVD?"
 date: 2020-09-30
-section: math-and-tech
 tags: ["data science", "power iteration", "principal component analysis", "randomization", "singular value decomposition"]
 ---
 **What is Randomized SVD?**

@@ -39,8 +39,9 @@ const SLUG_OVERRIDES = {
   'LLMs are the grandest Power-Knowledge Artifact': 'llms-are-the-grandest-power-knowledge-artifact',
 };
 
-// WordPress categories that map to a site section. Everything else becomes a tag.
-const SECTION_FOR_CATEGORY = { 'বাংলা': 'bangla', 'Math and Tech': 'math-and-tech' };
+// Old top-level WordPress categories. Language now comes from the text itself, so these
+// are dropped; every other category becomes a tag.
+const DROPPED_CATEGORIES = new Set(['বাংলা', 'Math and Tech']);
 
 // ---------------------------------------------------------------------------
 
@@ -292,8 +293,7 @@ for (const item of items) {
   await mkdir(postDir, { recursive: true });
 
   const categories = (item.category || []).map((c) => he.decode(text(c)).trim());
-  const section = categories.map((c) => SECTION_FOR_CATEGORY[c]).find((s) => s === 'bangla') || 'math-and-tech';
-  const tags = [...new Set(categories.filter((c) => !SECTION_FOR_CATEGORY[c]).map((c) => c.toLowerCase()))];
+  const tags = [...new Set(categories.filter((c) => !DROPPED_CATEGORIES.has(c)).map((c) => c.toLowerCase()))];
 
   let html = /<!-- wp:|<p[\s>]/.test(body) ? body : autop(body);
   html = replaceEmbeds(html);
@@ -310,7 +310,6 @@ for (const item of items) {
     `description: ${yamlString(describe(md))}`,
     `date: ${date}`,
     ...(modified && modified > date && status === 'publish' ? [`updated: ${modified}`] : []),
-    `section: ${section}`,
     `tags: [${tags.map(yamlString).join(', ')}]`,
     ...(lang === 'bn' ? ['lang: bn'] : []),
     ...(status === 'draft' ? ['draft: true'] : []),
