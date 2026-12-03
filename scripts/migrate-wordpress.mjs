@@ -3,7 +3,7 @@
 //
 //   node scripts/migrate-wordpress.mjs <export.xml> [--force]
 //
-// Writes one folder per post to src/content/posts/<slug>/ (or src/content/archive/<slug>/) containing index.md
+// Writes one folder per post to src/content/posts/<slug>/ (or archive/<slug>/) containing index.md
 // and any images the post uses (downloaded from the live WordPress site).
 // Drafts are migrated with `draft: true`, so they are kept but not published.
 //
@@ -26,8 +26,8 @@ if (!exportPath) {
 }
 const force = flags.includes('--force');
 const OUT_DIR = path.resolve('src/content/posts');
-// Posts moved to the archive section after the migration; regenerate them there.
-const ARCHIVE_DIR = path.resolve('src/content/archive');
+// Posts archived after the migration: kept in the repo but not published.
+const ARCHIVE_DIR = path.resolve('archive');
 const ARCHIVED_SLUGS = new Set(['monologue']);
 
 // Readable ASCII slugs for posts whose WordPress slug was Bengali or missing.

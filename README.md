@@ -47,7 +47,10 @@ The folder name becomes the URL: `/blog/my-new-post/`.
 
 ### Archiving a post
 
-Older pieces live in `src/content/archive/` instead, with the same front matter. They are listed at `/archive/`, published under `/archive/<slug>/` and left out of the home page and RSS feed. To archive a post, move its folder from `src/content/posts/` to `src/content/archive/`.
+The `archive/` folder at the top of the repo holds posts taken off the site. Astro only reads `src/`, so nothing in `archive/` is built or published, not even in `npm run dev`.
+
+- To archive a post, move its folder from `src/content/posts/` to `archive/`.
+- To bring it back, move the folder back to `src/content/posts/`. Its address is `/blog/<folder-name>/` again.
 
 ## RSS feed
 
@@ -66,7 +69,7 @@ Every push to `main` builds the site and deploys it to GitHub Pages (`.github/wo
 
 ## Migrating from WordPress
 
-`scripts/migrate-wordpress.mjs` converted the old WordPress export into the posts in `src/content/posts/` and `src/content/archive/`. It is kept for reference; the export file is not committed because it contains email addresses.
+`scripts/migrate-wordpress.mjs` converted the old WordPress export into the posts in `src/content/posts/` and `archive/`. It is kept for reference; the export file is not committed because it contains email addresses.
 
 ```sh
 node scripts/migrate-wordpress.mjs path/to/export.xml [--force]
