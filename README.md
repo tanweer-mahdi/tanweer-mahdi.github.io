@@ -1,4 +1,4 @@
-# smhasan
+# Shah Mahdi Hasan
 
 Source for my personal website and blog, built with [Astro](https://astro.build) and published on GitHub Pages.
 

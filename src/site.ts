@@ -2,7 +2,6 @@
 
 export const SITE = {
   name: 'Shah Mahdi Hasan',
-  handle: 'smhasan',
   tagline: 'Forever on the n-th iteration.',
   description:
     'Essays and notes by Shah Mahdi Hasan on statistics, signal processing, machine learning and life, in English and বাংলা.',
