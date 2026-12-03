@@ -10,7 +10,6 @@ export const SITE = {
 export const NAV = [
   { label: 'Home', href: '/', key: 'H' },
   { label: 'About', href: '/about/', key: 'A' },
-  { label: 'RSS', href: '/rss.xml', key: 'R' },
 ] as const;
 
 // Posts are grouped by the language they're written in (the `lang` front matter).
