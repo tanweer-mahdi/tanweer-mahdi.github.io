@@ -51,7 +51,7 @@ What is interesting is less that harnesses change than which parts of them chang
 
 The people who build the models report the same pattern. In July 2026, Anthropic described removing "over 80% of Claude Code's system prompt for models like Claude Opus 5 and Claude Fable 5 with no measurable loss on our coding evaluations" [[2]](#ref-2). Thariq Shihipar, who worked on the change, was reported as saying that "this new class of models want a smaller system prompt" [[3]](#ref-3), and in a later conversation that removing examples helped because the model was "just more creative than the examples we gave it" [[4]](#ref-4). The figure deserves a caveat. Not all of that text was deleted outright: some of it moved into skills and tool descriptions that load only when needed [[2]](#ref-2), and an independent comparison of captured prompts puts the reduction between roughly 70 and 80 percent, depending on how the memory section is counted [[5]](#ref-5). The direction, though, is unambiguous, and it comes from a team with every reason to understand its own models.
 
-This raises the question the rest of this essay tries to think through: *does a harness get better when the model gets better?* Some of what is built around a model seems to. Some of it seems to get in the way. It would be useful to be able to tell the two apart before an upgrade rather than after one. What follows is one proposition for where that line might fall.
+This raises the question the rest of this essay tries to think through: *does a harness get better when the model gets better?*
 
 ## The bitter lesson
 
