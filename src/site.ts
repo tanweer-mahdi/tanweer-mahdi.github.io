@@ -9,6 +9,7 @@ export const SITE = {
 // Top navigation. `key` is the keyboard shortcut shown as [K] and handled in Nav.astro.
 export const NAV = [
   { label: 'Home', href: '/', key: 'H' },
+  { label: 'Archive', href: '/archive/', key: 'X' },
   { label: 'About', href: '/about/', key: 'A' },
 ] as const;
 
