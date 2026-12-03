@@ -3,7 +3,7 @@
 //
 //   node scripts/migrate-wordpress.mjs <export.xml> [--force]
 //
-// Writes one folder per post to src/content/posts/<slug>/ (or src/content/archive/<slug>/) containing index.md
+// Writes one folder per post to src/content/posts/<slug>/ containing index.md
 // and any images the post uses (downloaded from the live WordPress site).
 // Drafts are migrated with `draft: true`, so they are kept but not published.
 //
@@ -26,9 +26,6 @@ if (!exportPath) {
 }
 const force = flags.includes('--force');
 const OUT_DIR = path.resolve('src/content/posts');
-// Posts moved to the archive section after the migration; regenerate them there.
-const ARCHIVE_DIR = path.resolve('src/content/archive');
-const ARCHIVED_SLUGS = new Set(['monologue']);
 
 // Readable ASCII slugs for posts whose WordPress slug was Bengali or missing.
 const SLUG_OVERRIDES = {
@@ -286,7 +283,7 @@ for (const item of items) {
   }
 
   const slug = slugFor(item);
-  const postDir = path.join(ARCHIVED_SLUGS.has(slug) ? ARCHIVE_DIR : OUT_DIR, slug);
+  const postDir = path.join(OUT_DIR, slug);
   const outFile = path.join(postDir, 'index.md');
   if (existsSync(outFile) && !force) {
     console.log(`- exists, skipping (use --force): ${slug}`);
@@ -323,4 +320,4 @@ for (const item of items) {
   await writeFile(outFile, front + md);
   written++;
 }
-console.log(`\nWrote ${written} posts to ${path.relative(process.cwd(), OUT_DIR)}/ and ${path.relative(process.cwd(), ARCHIVE_DIR)}/`);
+console.log(`\nWrote ${written} posts to ${path.relative(process.cwd(), OUT_DIR)}/`);

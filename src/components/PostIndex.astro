@@ -1,30 +1,14 @@
 ---
-// Two-column post listing: intro on the left, posts on the right. Used by the
-// home page and language pages (with filters and a featured latest post) and
-// by the archive (a plain list).
+// The two-column home layout: intro on the left, post list filtered by language on the right.
 import { LANGUAGES, SITE, type Language } from '../site';
-import { formatDate, isoDate, postUrl, readingMinutes, type Post } from '../lib/posts';
+import { formatDate, isoDate, readingMinutes, type Post } from '../lib/posts';
 
 interface Props {
   posts: Post[];
   active?: Language;
-  heading?: string;
-  tagline?: string;
-  blurb?: string;
-  showFilters?: boolean;
-  featureLatest?: boolean;
 }
-const {
-  posts,
-  active,
-  heading = SITE.name,
-  tagline = SITE.tagline,
-  blurb = 'Opinionated notes on things I cannot stop thinking about.',
-  showFilters = true,
-  featureLatest = true,
-} = Astro.props;
-const latest = featureLatest ? posts[0] : undefined;
-const rest = featureLatest ? posts.slice(1) : posts;
+const { posts, active } = Astro.props;
+const [latest, ...rest] = posts;
 const filters = [
   { label: 'All', href: '/', on: !active },
   ...Object.entries(LANGUAGES).map(([key, { label, slug }]) => ({ label, href: `/${slug}/`, on: active === key })),
@@ -33,23 +17,21 @@ const filters = [
 
 <div class="wrap index">
   <header class="intro">
-    <h1>{heading}<span class="cursor" aria-hidden="true"></span></h1>
-    {tagline && <p class="tagline">{tagline}</p>}
-    {blurb && <p class="blurb">{blurb}</p>}
+    <h1>{SITE.name}<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="tagline">{SITE.tagline}</p>
+    <p class="blurb">Opinionated notes on things I cannot stop thinking about.</p>
   </header>
 
   <section class="list" aria-label="Posts">
-    {
-      showFilters && (
-        <nav class="filters" aria-label="Languages">
-          {filters.map(({ label, href, on }) => (
-            <a href={href} class:list={{ on }} aria-current={on ? 'page' : undefined}>
-              {label}
-            </a>
-          ))}
-        </nav>
-      )
-    }
+    <nav class="filters" aria-label="Languages">
+      {
+        filters.map(({ label, href, on }) => (
+          <a href={href} class:list={{ on }} aria-current={on ? 'page' : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
 
     {
       latest && (
@@ -60,7 +42,7 @@ const filters = [
             {latest.data.draft && <span class="chip draft">Draft</span>}
           </div>
           <h2>
-            <a href={postUrl(latest)}>{latest.data.title}</a>
+            <a href={`/blog/${latest.id}/`}>{latest.data.title}</a>
           </h2>
           {latest.data.description && <p class="desc">{latest.data.description}</p>}
           <p class="meta mono">
@@ -75,7 +57,7 @@ const filters = [
       {
         rest.map((post) => (
           <li>
-            <a href={postUrl(post)} class="row">
+            <a href={`/blog/${post.id}/`} class="row">
               <time class="mono date" datetime={isoDate(post.data.date)}>
                 {formatDate(post.data.date)}
               </time>
@@ -207,10 +189,6 @@ const filters = [
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-  /* The archive has no filters or featured post above the list. */
-  .list > .rows:first-child {
-    border-top: 1px solid var(--line-soft);
   }
   .row {
     display: grid;

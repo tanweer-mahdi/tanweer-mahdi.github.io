@@ -1,17 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type PostCollection = 'posts' | 'archive';
-export type Post = CollectionEntry<PostCollection>;
+export type Post = CollectionEntry<'posts'>;
 
-/** Published posts in a collection, newest first. Drafts are included only in `npm run dev`. */
-export async function getPosts(collection: PostCollection = 'posts'): Promise<Post[]> {
-  const posts: Post[] = await getCollection(collection, ({ data }) => import.meta.env.DEV || !data.draft);
+/** Published posts, newest first. Drafts are included only in `npm run dev`. */
+export async function getPosts(): Promise<Post[]> {
+  const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-}
-
-/** Page URL: /blog/<slug>/ for current posts, /archive/<slug>/ for archived ones. */
-export function postUrl(post: Post): string {
-  return `/${post.collection === 'archive' ? 'archive' : 'blog'}/${post.id}/`;
 }
 
 /** Rough reading time in minutes, from the Markdown source. */
