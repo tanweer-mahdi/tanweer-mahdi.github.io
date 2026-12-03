@@ -2,7 +2,6 @@
 title: "What is my PhD about?"
 description: "This is an attempt to explain my PhD research (and the manuscript) in an ELI15 (Explain like I am 15) manner with some poorly drawn sketches."
 date: 2022-06-14
-section: math-and-tech
 tags: []
 draft: true
 ---

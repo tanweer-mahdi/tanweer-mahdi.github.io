@@ -2,7 +2,6 @@
 title: "লাল গুল্লিপ"
 description: "বিকেলের শেষদিকের রোদ"
 date: 2025-01-14
-section: math-and-tech
 tags: []
 lang: bn
 draft: true

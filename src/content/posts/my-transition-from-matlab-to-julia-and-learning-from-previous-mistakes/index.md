@@ -3,7 +3,6 @@ title: "My transition from MATLAB to Julia and learning from previous mistakes"
 description: "I have been using MATLAB for eight good years. MATLAB served and still serves my purpose beautifully. In this entire span of time, I made repeated attempt to switch my go-to…"
 date: 2020-08-07
 updated: 2020-10-01
-section: math-and-tech
 tags: ["julia", "julialang", "matlab"]
 ---
 I have been using MATLAB for eight good years. MATLAB served and still serves my purpose beautifully. In this entire span of time, I made repeated attempt to switch my go-to language from MATLAB to other alternatives, like Python or R, several times. The reason has never been that my work require something that is not being offered by MATLAB. The reason mainly is: MATLAB is a proprietary environment. It is an expensive piece of software. This is a huge turn-down for, at least, small businesses. The amount of cost it requires for licenses and its toolboxes is only justifiable by organizations of monstrous scale, like universities and giant corporations. In terms of transferability of skills, having expertise over MATLAB is getting into more niche region over the years.

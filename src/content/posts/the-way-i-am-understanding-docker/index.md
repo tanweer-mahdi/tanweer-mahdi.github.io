@@ -2,7 +2,6 @@
 title: "The way I am understanding Docker"
 description: "I have started internalizing Docker and all its marvels. While I agree that I am embarrassingly late in the party, it is to be noted that academia has little adoption of Docker. I…"
 date: 2021-12-23
-section: math-and-tech
 tags: []
 draft: true
 ---

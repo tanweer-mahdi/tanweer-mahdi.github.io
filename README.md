@@ -1,4 +1,4 @@
-# smhasan
+# Shah Mahdi Hasan
 
 Source for my personal website and blog, built with [Astro](https://astro.build) and published on GitHub Pages.
 
@@ -33,9 +33,8 @@ Front matter:
 title: "My new post"
 description: "One or two sentences, shown on the home page and in the RSS feed."
 date: 2026-12-03
-section: math-and-tech     # or: bangla
 tags: ["statistics"]
-lang: bn                   # only for posts written in Bengali
+lang: bn                   # only for posts written in Bengali; lists it under বাংলা
 draft: true                # remove when ready to publish
 ---
 ```
@@ -45,6 +44,14 @@ The folder name becomes the URL: `/blog/my-new-post/`.
 - **Maths:** `$x^2$` inline, or `$$ … $$` on its own lines for display. `\tag{1}` numbers an equation.
 - **HTML, CSS and animations:** Markdown passes raw HTML through, so `<div>`, `<svg>` and `<canvas>` work as-is. For posts with scripts or interactive pieces, name the file `index.mdx` and import components from `src/components/`. Wrap a figure in `<div class="wide">` to let it extend beyond the text column.
 - **Drafts** appear in `npm run dev` with a "Draft" label and are never published.
+
+### Archiving a post
+
+Older pieces live in `src/content/archive/` instead, with the same front matter. They are listed at `/archive/`, published under `/archive/<slug>/` and left out of the home page and RSS feed. To archive a post, move its folder from `src/content/posts/` to `src/content/archive/`.
+
+## RSS feed
+
+The site publishes a feed at `/rss.xml` for feed readers. It isn't linked from the pages, because browsers show it as raw XML, but every page advertises it in a `<link rel="alternate">` tag, so entering the site's address in a feed reader finds it.
 
 ## Publishing
 
@@ -59,7 +66,7 @@ Every push to `main` builds the site and deploys it to GitHub Pages (`.github/wo
 
 ## Migrating from WordPress
 
-`scripts/migrate-wordpress.mjs` converted the old WordPress export into the posts in `src/content/posts/`. It is kept for reference; the export file is not committed because it contains email addresses.
+`scripts/migrate-wordpress.mjs` converted the old WordPress export into the posts in `src/content/posts/` and `src/content/archive/`. It is kept for reference; the export file is not committed because it contains email addresses.
 
 ```sh
 node scripts/migrate-wordpress.mjs path/to/export.xml [--force]

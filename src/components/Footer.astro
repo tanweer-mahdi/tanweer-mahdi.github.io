@@ -5,19 +5,13 @@ import { SITE, SOCIALS } from '../site';
 <footer class="footer">
   <div class="wrap footer-in">
     <div>
-      <p class="name">{SITE.handle}<span class="cursor" aria-hidden="true"></span></p>
+      <p class="name">{SITE.name}<span class="cursor" aria-hidden="true"></span></p>
       <p class="label">© {new Date().getFullYear()} {SITE.name}</p>
     </div>
     <div>
       <h2 class="label">Elsewhere</h2>
       <ul>
         {SOCIALS.map(({ label, href }) => <li><a href={href} rel="me">{label}</a></li>)}
-      </ul>
-    </div>
-    <div>
-      <h2 class="label">Follow</h2>
-      <ul>
-        <li><a href="/rss.xml">RSS feed</a></li>
       </ul>
     </div>
   </div>
@@ -31,7 +25,7 @@ import { SITE, SOCIALS } from '../site';
   }
   .footer-in {
     display: grid;
-    grid-template-columns: var(--sidebar) 1fr 1fr;
+    grid-template-columns: var(--sidebar) 1fr;
     gap: 2rem;
   }
   .name {

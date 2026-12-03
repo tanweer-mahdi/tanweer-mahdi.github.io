@@ -3,7 +3,6 @@ title: "Breaking down confusions over Fast Fourier Transform (FFT)"
 description: "(This blog has already been appeared at my Medium and can be found here. Later, Analytics Vidhya published it under their publication as well.)"
 date: 2020-07-24
 updated: 2020-07-27
-section: math-and-tech
 tags: ["fast fourier transform"]
 ---
 (This blog has already been appeared at my Medium and can be found [here](https://medium.com/analytics-vidhya/breaking-down-confusions-over-fast-fourier-transform-fft-1561a029b1ab). Later, [Analytics Vidhya](https://medium.com/analytics-vidhya) published it under their publication as well.)

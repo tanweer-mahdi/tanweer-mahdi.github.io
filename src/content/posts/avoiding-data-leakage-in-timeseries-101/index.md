@@ -2,7 +2,6 @@
 title: "Avoiding Data Leakage in Timeseries 101"
 description: "Timeseries is one of the very few data disciplines where things are getting difficult to model, almost every day."
 date: 2021-10-16
-section: math-and-tech
 tags: ["data science", "machine learning", "timeseries"]
 ---
 > You've Already Made The Choice. You're Here To Understand Why You've Made It.

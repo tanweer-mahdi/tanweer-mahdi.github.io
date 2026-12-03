@@ -3,7 +3,6 @@ title: "Build the most powerful hypothesis test: Part 2"
 description: "In the post Build the most power hypothesis test: Part 1 we introduced Neyman-Pearson criterion and Sufficient Statistic. In this post, using both of these ideas we will develop…"
 date: 2020-07-25
 updated: 2020-08-05
-section: math-and-tech
 tags: ["a/b testing", "hypothesis testing", "neyman pearson criterion"]
 ---
 In the post [Build the most power hypothesis test: Part 1](/blog/build-the-most-powerful-hypothesis-test-part-1/) we introduced Neyman-Pearson criterion and Sufficient Statistic. In this post, using both of these ideas we will develop an optimum decision rule. To interactively generate likelihood functions and see the impact of choosing $\mathrm{P_{FA}}$, do not forget to try the Shiny app linked in this post.

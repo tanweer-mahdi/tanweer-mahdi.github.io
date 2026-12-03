@@ -1,51 +1,66 @@
 ---
-// The two-column home layout: intro on the left, filterable post list on the right.
-import { SECTIONS, SITE, type Section } from '../site';
-import { formatDate, isoDate, readingMinutes, type Post } from '../lib/posts';
+// Two-column post listing: intro on the left, posts on the right. Used by the
+// home page and language pages (with filters and a featured latest post) and
+// by the archive (a plain list).
+import { LANGUAGES, SITE, type Language } from '../site';
+import { formatDate, isoDate, postUrl, readingMinutes, type Post } from '../lib/posts';
 
 interface Props {
   posts: Post[];
-  active?: Section;
+  active?: Language;
+  heading?: string;
+  tagline?: string;
+  blurb?: string;
+  showFilters?: boolean;
+  featureLatest?: boolean;
 }
-const { posts, active } = Astro.props;
-const [latest, ...rest] = posts;
+const {
+  posts,
+  active,
+  heading = SITE.name,
+  tagline = SITE.tagline,
+  blurb = 'Opinionated notes on things I cannot stop thinking about.',
+  showFilters = true,
+  featureLatest = true,
+} = Astro.props;
+const latest = featureLatest ? posts[0] : undefined;
+const rest = featureLatest ? posts.slice(1) : posts;
 const filters = [
   { label: 'All', href: '/', on: !active },
-  ...Object.entries(SECTIONS).map(([key, { label }]) => ({ label, href: `/topics/${key}/`, on: active === key })),
+  ...Object.entries(LANGUAGES).map(([key, { label, slug }]) => ({ label, href: `/${slug}/`, on: active === key })),
 ];
 ---
 
 <div class="wrap index">
   <header class="intro">
-    <h1>{SITE.handle}<span class="cursor" aria-hidden="true"></span></h1>
-    <p class="tagline">{SITE.tagline}</p>
-    <p class="blurb">
-      Notes on statistics, signal processing, machine learning and whatever else I can't stop thinking about. Some in
-      English, some in <span lang="bn">বাংলা</span>.
-    </p>
+    <h1>{heading}<span class="cursor" aria-hidden="true"></span></h1>
+    {tagline && <p class="tagline">{tagline}</p>}
+    {blurb && <p class="blurb">{blurb}</p>}
   </header>
 
   <section class="list" aria-label="Posts">
-    <nav class="filters" aria-label="Topics">
-      {
-        filters.map(({ label, href, on }) => (
-          <a href={href} class:list={{ on }} aria-current={on ? 'page' : undefined}>
-            {label}
-          </a>
-        ))
-      }
-    </nav>
+    {
+      showFilters && (
+        <nav class="filters" aria-label="Languages">
+          {filters.map(({ label, href, on }) => (
+            <a href={href} class:list={{ on }} aria-current={on ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
 
     {
       latest && (
         <article class="featured" lang={latest.data.lang}>
           <div class="chips">
             <span class="chip solid">Latest</span>
-            <span class="chip">{SECTIONS[latest.data.section].label}</span>
+            <span class="chip">{LANGUAGES[latest.data.lang].label}</span>
             {latest.data.draft && <span class="chip draft">Draft</span>}
           </div>
           <h2>
-            <a href={`/blog/${latest.id}/`}>{latest.data.title}</a>
+            <a href={postUrl(latest)}>{latest.data.title}</a>
           </h2>
           {latest.data.description && <p class="desc">{latest.data.description}</p>}
           <p class="meta mono">
@@ -60,7 +75,7 @@ const filters = [
       {
         rest.map((post) => (
           <li>
-            <a href={`/blog/${post.id}/`} class="row">
+            <a href={postUrl(post)} class="row">
               <time class="mono date" datetime={isoDate(post.data.date)}>
                 {formatDate(post.data.date)}
               </time>
@@ -95,8 +110,8 @@ const filters = [
     margin: 0 0 1.25rem;
     font-family: var(--mono);
     font-weight: 400;
-    font-size: 2rem;
-    line-height: 1.1;
+    font-size: 1.75rem;
+    line-height: 1.15;
     letter-spacing: -0.01em;
   }
   .tagline {
@@ -192,6 +207,10 @@ const filters = [
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  /* The archive has no filters or featured post above the list. */
+  .list > .rows:first-child {
+    border-top: 1px solid var(--line-soft);
   }
   .row {
     display: grid;

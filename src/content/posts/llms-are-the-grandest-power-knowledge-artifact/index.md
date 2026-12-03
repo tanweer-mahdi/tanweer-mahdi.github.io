@@ -2,7 +2,6 @@
 title: "LLMs are the grandest Power-Knowledge Artifact"
 description: "(I wrote this draft a year ago. August of 2025. Then my ADHD brain forgot to publish it)."
 date: 2026-08-08
-section: math-and-tech
 tags: ["history", "philosophy", "religion", "science"]
 ---
 (I wrote this draft a year ago. August of 2025. Then my ADHD brain forgot to publish it).

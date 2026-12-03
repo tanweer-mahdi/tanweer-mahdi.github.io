@@ -2,7 +2,6 @@
 title: "From Paradox to Theory: An example from St. Petersburg"
 description: "Some of the most powerful theories in existence have come from paradoxes and thought experiments. One that continues to fascinate me is the St. Petersburg Paradox, probably…"
 date: 2025-06-02
-section: math-and-tech
 tags: ["ai", "artificial intelligence", "economics", "history", "philosophy", "science"]
 ---
 Some of the most powerful theories in existence have come from paradoxes and thought experiments. One that continues to fascinate me is the St. Petersburg Paradox, probably because of its simplicity.  

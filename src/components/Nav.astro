@@ -1,9 +1,10 @@
 ---
 import Logo from './Logo.astro';
-import { NAV, SITE } from '../site';
+import { LANGUAGES, NAV, SITE } from '../site';
 
 const path = Astro.url.pathname;
-const isActive = (href: string) => (href === '/' ? path === '/' || path.startsWith('/topics/') : path.startsWith(href));
+const languagePaths = Object.values(LANGUAGES).map(({ slug }) => `/${slug}/`);
+const isActive = (href: string) => (href === '/' ? path === '/' || languagePaths.includes(path) : path.startsWith(href));
 ---
 
 <nav class="nav" aria-label="Main">
