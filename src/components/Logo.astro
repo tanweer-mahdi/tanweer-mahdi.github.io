@@ -1,0 +1,40 @@
+---
+// A sampled sine wave drawn as a stem plot: one period, nine samples.
+interface Props {
+  size?: number;
+}
+const { size = 60 } = Astro.props;
+
+const baseline = 11;
+const samples = Array.from({ length: 9 }, (_, n) => {
+  const x = 2 + n * 4;
+  const y = Math.round(baseline - 8 * Math.sin((2 * Math.PI * n) / 8));
+  return { x, y };
+});
+---
+
+<svg
+  class="logo"
+  width={size}
+  height={Math.round((size * 22) / 36)}
+  viewBox="0 0 36 22"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  <rect x="0" y={baseline} width="36" height="1" opacity="0.35"></rect>
+  {
+    samples.map(({ x, y }) => (
+      <>
+        <rect x={x} y={Math.min(y, baseline)} width="1" height={Math.abs(baseline - y) + 1} />
+        <rect x={x - 1} y={y - 1} width="3" height="3" />
+      </>
+    ))
+  }
+</svg>
+
+<style>
+  .logo {
+    display: block;
+    fill: var(--accent);
+  }
+</style>

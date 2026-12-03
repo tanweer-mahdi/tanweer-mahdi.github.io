@@ -1,0 +1,254 @@
+---
+// The two-column home layout: intro on the left, filterable post list on the right.
+import { SECTIONS, SITE, type Section } from '../site';
+import { formatDate, isoDate, readingMinutes, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  active?: Section;
+}
+const { posts, active } = Astro.props;
+const [latest, ...rest] = posts;
+const filters = [
+  { label: 'All', href: '/', on: !active },
+  ...Object.entries(SECTIONS).map(([key, { label }]) => ({ label, href: `/topics/${key}/`, on: active === key })),
+];
+---
+
+<div class="wrap index">
+  <header class="intro">
+    <h1>{SITE.handle}<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="tagline">{SITE.tagline}</p>
+    <p class="blurb">
+      Notes on statistics, signal processing, machine learning and whatever else I can't stop thinking about. Some in
+      English, some in <span lang="bn">বাংলা</span>.
+    </p>
+  </header>
+
+  <section class="list" aria-label="Posts">
+    <nav class="filters" aria-label="Topics">
+      {
+        filters.map(({ label, href, on }) => (
+          <a href={href} class:list={{ on }} aria-current={on ? 'page' : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+
+    {
+      latest && (
+        <article class="featured" lang={latest.data.lang}>
+          <div class="chips">
+            <span class="chip solid">Latest</span>
+            <span class="chip">{SECTIONS[latest.data.section].label}</span>
+            {latest.data.draft && <span class="chip draft">Draft</span>}
+          </div>
+          <h2>
+            <a href={`/blog/${latest.id}/`}>{latest.data.title}</a>
+          </h2>
+          {latest.data.description && <p class="desc">{latest.data.description}</p>}
+          <p class="meta mono">
+            <time datetime={isoDate(latest.data.date)}>{formatDate(latest.data.date)}</time>
+            <span>{readingMinutes(latest)} min read</span>
+          </p>
+        </article>
+      )
+    }
+
+    <ol class="rows">
+      {
+        rest.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}/`} class="row">
+              <time class="mono date" datetime={isoDate(post.data.date)}>
+                {formatDate(post.data.date)}
+              </time>
+              <span class="title" lang={post.data.lang}>
+                {post.data.title}
+                {post.data.draft && <span class="chip draft">Draft</span>}
+              </span>
+              <span class="mono mins">{readingMinutes(post)} min</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    {posts.length === 0 && <p class="empty">Nothing here yet.</p>}
+  </section>
+</div>
+
+<style>
+  .index {
+    display: grid;
+    grid-template-columns: var(--sidebar) 1fr;
+    gap: 2rem;
+    padding-top: 3.5rem;
+  }
+  .intro {
+    position: sticky;
+    top: calc(var(--nav-h) + 1rem);
+    align-self: start;
+    padding-right: 2rem;
+  }
+  h1 {
+    margin: 0 0 1.25rem;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+  .blurb {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .filters a {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-3);
+  }
+  .filters a:hover,
+  .filters a.on {
+    color: var(--ink);
+  }
+
+  .featured {
+    padding: 1.75rem 0 2rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .chips {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1rem;
+  }
+  .chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line-soft);
+    color: var(--ink-2);
+    line-height: 1.4;
+    vertical-align: middle;
+  }
+  .chip.solid {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .chip.draft {
+    margin-left: 0.6rem;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .featured h2 {
+    margin: 0 0 0.75rem;
+    font-weight: 500;
+    font-size: 2.25rem;
+    line-height: 1.15;
+    max-width: 22ch;
+  }
+  .featured h2 a {
+    text-decoration: none;
+  }
+  .featured h2 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .desc {
+    margin: 0 0 1rem;
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+  .meta {
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+    color: var(--ink-3);
+  }
+
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    text-decoration: none;
+  }
+  .date,
+  .mins {
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .title {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+  .row:hover .title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .empty {
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 1000px) {
+    .index {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-top: 1.5rem;
+    }
+    .intro {
+      position: static;
+      padding-right: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: 1fr auto;
+      gap: 0.25rem 1rem;
+    }
+    .date {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .mins {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .title {
+      grid-column: 1 / -1;
+    }
+    .featured h2 {
+      font-size: 1.75rem;
+    }
+  }
+</style>

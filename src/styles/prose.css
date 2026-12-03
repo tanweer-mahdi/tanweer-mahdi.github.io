@@ -1,0 +1,205 @@
+/* Long-form typography for post bodies (Markdown and MDX). */
+
+.prose {
+  max-width: 41rem;
+  font-size: 1.25rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.prose[lang='bn'] {
+  font-size: 1.15rem;
+  line-height: 1.85;
+  hyphens: manual;
+}
+
+.prose > * + * {
+  margin-top: 1.15em;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose figure,
+.prose pre,
+.prose table {
+  margin-bottom: 0;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 2.2em 0 0;
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+.prose h2 {
+  font-size: 1.6rem;
+}
+.prose h3 {
+  font-size: 1.3rem;
+}
+.prose h4 {
+  font-size: 1.1rem;
+}
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+  margin-top: 0.6em;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--ink-3);
+  transition: text-decoration-color 0.2s var(--ease-out);
+}
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose strong {
+  font-weight: 700;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--ink-3);
+}
+
+.prose blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0.1em 0 0.1em 1.25em;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-2);
+  font-style: italic;
+}
+.prose blockquote > * + * {
+  margin-top: 0.8em;
+}
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--line-soft);
+  margin: 2.5em 0;
+}
+
+.prose img {
+  display: block;
+  margin: 0 auto;
+  border: 1px solid var(--line-soft);
+}
+.prose p:has(> img:only-child) + p > em:only-child {
+  display: block;
+  margin-top: -0.4em;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.prose small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  margin-top: 0.5rem;
+}
+
+/* Code */
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+}
+.prose :not(pre) > code {
+  padding: 0.1em 0.3em;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-soft);
+}
+.prose pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-raised) !important;
+}
+.prose pre code {
+  font-size: inherit;
+}
+@media (prefers-color-scheme: dark) {
+  .prose .astro-code,
+  .prose .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+/* Maths: KaTeX's fonts are Computer Modern, so formulas match the text. */
+.prose .katex {
+  font-size: 1.05em;
+}
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+  margin: 0.9em 0;
+}
+
+/* Tables */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.prose th,
+.prose td {
+  padding: 0.5em 0.75em;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+}
+.prose th {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+/* Embedded video keeps a 16:9 frame. */
+.prose .embed-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line-soft);
+}
+.prose .embed-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Full-bleed figures for interactive posts: <div class="wide">…</div> */
+.prose .wide {
+  width: min(64rem, 100vw - 2 * var(--gutter));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
