@@ -3,7 +3,6 @@ title: "The bitter lesson manifests in agent harness design"
 description: "Does the harness get better as the model gets better?"
 date: 2026-12-03
 tags: ["ai", "llm", "agents"]
-draft: true
 ---
 <style>
 .hx-fig { margin-top: 2em; }
