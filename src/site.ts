@@ -3,8 +3,7 @@
 export const SITE = {
   name: 'Shah Mahdi Hasan',
   tagline: 'Forever on the n-th iteration.',
-  description:
-    'Essays and notes by Shah Mahdi Hasan on statistics, signal processing, machine learning and life, in English and বাংলা.',
+  description: 'Shah Mahdi Hasan: opinionated notes on things I cannot stop thinking about, in English and বাংলা.',
 };
 
 // Top navigation. `key` is the keyboard shortcut shown as [K] and handled in Nav.astro.
