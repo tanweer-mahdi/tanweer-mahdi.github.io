@@ -14,7 +14,7 @@
   --ink-3: #7b7a72;
   --line: #14141338;
   --line-soft: #1414131c;
-  --accent: #c15f3c;
+  --accent: #3f7d4f;
 
   --serif: 'CMU Serif', 'Noto Serif Bengali Variable', 'Latin Modern Roman', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -37,7 +37,7 @@
     --ink-3: #87867f;
     --line: #faf9f529;
     --line-soft: #faf9f517;
-    --accent: #d97757;
+    --accent: #7fb88a;
   }
 }
 
